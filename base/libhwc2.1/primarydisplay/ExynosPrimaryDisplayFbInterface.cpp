@@ -54,16 +54,10 @@ void ExynosPrimaryDisplayFbInterface::init(const DisplayIdentifier &display,
 
 int32_t ExynosPrimaryDisplayFbInterface::setPowerMode(int32_t mode) {
     int fb_blank = -1;
-    if (mode == HWC_POWER_MODE_DOZE ||
-        mode == HWC_POWER_MODE_DOZE_SUSPEND) {
-        if (mCurPowerMode != HWC_POWER_MODE_DOZE &&
-            mCurPowerMode != HWC_POWER_MODE_OFF &&
-            mCurPowerMode != HWC_POWER_MODE_DOZE_SUSPEND) {
-            fb_blank = FB_BLANK_POWERDOWN;
-        }
-    } else if (mode == HWC_POWER_MODE_OFF) {
+    if (mode == HWC_POWER_MODE_OFF) {
         fb_blank = FB_BLANK_POWERDOWN;
-    } else {
+    } else if (mode != HWC_POWER_MODE_DOZE &&
+               mode != HWC_POWER_MODE_DOZE_SUSPEND) {
         fb_blank = FB_BLANK_UNBLANK;
     }
 
